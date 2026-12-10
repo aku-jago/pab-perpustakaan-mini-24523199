@@ -24,13 +24,18 @@ fun BookDetailScreen(
     book: Book?,
     onBack: () -> Unit
 ) {
-    // TODO T1: Buat Column (fillMaxSize, padding 16.dp) berisi:
-    //  - tombol kembali: TextButton(onClick = onBack) { Text("←") }
-    //  - jika book == null: Text("Buku tidak ditemukan")
-    //  - jika tidak:
-    //    - judul buku (gaya headlineSmall)
-    //    - nama penulis
-    //    - Text("Tahun terbit: ...") berisi book.year
-    //    - Text("Sinopsis") dengan gaya titleMedium, lalu book.synopsis
-    //  Semua teks harus diambil dari objek book, bukan diketik langsung.
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        TextButton(onClick = onBack) { Text("←") }
+        if (book == null) {
+            Text("Buku tidak ditemukan")
+        } else {
+            Text(book.title, style = MaterialTheme.typography.headlineSmall)
+            Text(book.author)
+            Spacer(Modifier.height(16.dp))
+            Text("Tahun terbit: ${book.year}")
+            Spacer(Modifier.height(16.dp))
+            Text("Sinopsis", style = MaterialTheme.typography.titleMedium)
+            Text(book.synopsis)
+        }
+    }
 }
